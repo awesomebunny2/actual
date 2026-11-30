@@ -16,23 +16,32 @@ import { useBudgetMonthCount } from './BudgetMonthCountContext';
 import { BudgetPageHeader } from './BudgetPageHeader';
 import { BudgetTable } from './BudgetTable';
 
+const MIN_MONTH_WIDTH = 375;
+const MAX_MONTH_WIDTH = 750;
+
 function getNumPossibleMonths(width: number, categoryWidth: number) {
   const estimatedTableWidth = width - categoryWidth;
+  const fits = Math.floor(estimatedTableWidth / MIN_MONTH_WIDTH);
+  return Math.min(6, Math.max(1, fits));
+};
 
-  if (estimatedTableWidth < 500) {
-    return 1;
-  } else if (estimatedTableWidth < 750) {
-    return 2;
-  } else if (estimatedTableWidth < 1000) {
-    return 3;
-  } else if (estimatedTableWidth < 1250) {
-    return 4;
-  } else if (estimatedTableWidth < 1500) {
-    return 5;
-  }
+// function getNumPossibleMonths(width: number, categoryWidth: number) {
+//   const estimatedTableWidth = width - categoryWidth;
 
-  return 6;
-}
+//   if (estimatedTableWidth < 500) {
+//     return 1;
+//   } else if (estimatedTableWidth < 750) {
+//     return 2;
+//   } else if (estimatedTableWidth < 1000) {
+//     return 3;
+//   } else if (estimatedTableWidth < 1250) {
+//     return 4;
+//   } else if (estimatedTableWidth < 1500) {
+//     return 5;
+//   }
+
+//   return 6;
+// }
 
 type DynamicBudgetTableProps = {
   width: number;
@@ -61,7 +70,8 @@ const DynamicBudgetTable = ({
     200 + 100 * categoryExpandedState,
   );
   const numMonths = Math.min(numPossible, maxMonths);
-  const maxWidth = 200 + 100 * categoryExpandedState + 500 * numMonths;
+  const maxWidth = 
+    200 + 100 * categoryExpandedState + MAX_MONTH_WIDTH * numMonths;
 
   useEffect(() => {
     setDisplayMax(numPossible);

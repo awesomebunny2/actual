@@ -36,6 +36,8 @@ import { BalanceMovementMenu } from './BalanceMovementMenu';
 import { BudgetMenu } from './BudgetMenu';
 import { IncomeMenu } from './IncomeMenu';
 
+const DUE_COLUMN_WIDTH = 70;
+
 export function useEnvelopeSheetName<
   FieldName extends SheetFields<'envelope-budget'>,
 >(binding: Binding<'envelope-budget', FieldName>) {
@@ -85,6 +87,16 @@ export const BudgetTotalsMonth = memo(function BudgetTotalsMonth() {
         backgroundColor: theme.budgetCurrentMonth,
       }}
     >
+      <View style={{ ...headerLabelStyle, flex: 'none', width: DUE_COLUMN_WIDTH}}>
+        <Text style={{ color: theme.tableHeaderText }}>
+          <Trans>Due</Trans>
+        </Text>
+      </View>
+      <View style={headerLabelStyle}>
+        <Text style={{ color: theme.tableHeaderText }}>
+          <Trans>Amount</Trans>
+        </Text>
+      </View>
       <View style={headerLabelStyle}>
         <Text style={{ color: theme.tableHeaderText }}>
           <Trans>Budgeted</Trans>
@@ -154,6 +166,8 @@ export const ExpenseGroupMonth = memo(function ExpenseGroupMonth({
           : theme.budgetHeaderOtherMonth,
       }}
     >
+      <Field name="due" width={DUE_COLUMN_WIDTH} />
+      <Field name="amount" width="flex" />
       <EnvelopeSheetCell
         name="budgeted"
         width="flex"
@@ -285,6 +299,20 @@ export const ExpenseCategoryMonth = memo(function ExpenseCategoryMonth({
         },
       }}
     >
+      <Field
+        name="due"
+        width={DUE_COLUMN_WIDTH}
+        style={{ textAlign: 'right' }}
+      >
+        -
+      </Field>
+      <Field
+        name="amount"
+        width="flex"
+        style={{ textAlign: 'right' }}
+      >
+        -
+      </Field>
       <View
         ref={budgetMenuTriggerRef}
         style={{
